@@ -1,0 +1,161 @@
+/* 全体 */
+body {
+  margin: 0;
+  font-family: 'Merriweather', serif;
+  background-color: #f9f6f1; /* アイボリー */
+  color: #4b3832; /* こげ茶 */
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ヘッダー */
+header {
+  background-color: #d9c3a3; /* モカブラウン */
+  padding: 10px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* メイン */
+main {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+/* カードUI */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 10px 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* タブ切替 */
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+}
+
+/* ナビゲーション */
+nav {
+  display: flex;
+  justify-content: space-around;
+  background: #3c6e71; /* 深緑 */
+  padding: 10px 0;
+}
+nav button {
+  flex: 1;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 0.9rem;
+  padding: 8px;
+  cursor: pointer;
+}
+nav button:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* 進捗ゲージ */
+.progress-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 20px auto;
+}
+.progress-ring__background {
+  fill: transparent;
+  stroke: #d9c3a3; /* 薄いモカ色 */
+}
+.progress-ring__circle {
+  fill: transparent;
+  stroke: #3c6e71; /* 深緑 */
+  stroke-linecap: round;
+  stroke-dasharray: 314; /* 2πr (r=50) */
+  stroke-dashoffset: 314;
+  transition: stroke-dashoffset 0.5s ease;
+}
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #4b3832;
+}
+
+/* カレンダー */
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+.calendar-cell {
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+.done {
+  background-color: #a7c957; /* 緑: 達成 */
+  color: white;
+}
+.half {
+  background-color: #e9c46a; /* 黄: 半分くらい */
+  color: white;
+}
+.none {
+  background-color: #e76f51; /* 赤: 未達成 */
+  color: white;
+}
+
+/* 編集ページ */
+#taskForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#taskForm input {
+  flex: 1;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+#taskForm button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #3c6e71;
+  color: #fff;
+  cursor: pointer;
+}
+#taskList {
+  list-style: none;
+  padding: 0;
+}
+#taskList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  margin: 5px 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+#taskList button {
+  background: #e76f51;
+  color: #fff;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ルーティン管理アプリ</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3c6e71">
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js");
+      });
+    }
+  </script>
+  
+</head>
+<body>
+  <header>
+    <h1>My Routine</h1>
+  </header>
+
+  <main>
+    <!-- ホーム -->
+    <section id="home" class="tab-content active">
+      <h2>今日のタスク</h2>
+
+      <!-- 進捗ゲージ -->
+      <div class="progress-container">
+        <svg class="progress-ring" width="120" height="120">
+          <circle class="progress-ring__background" stroke-width="10" r="50" cx="60" cy="60"/>
+          <circle class="progress-ring__circle" stroke-width="10" r="50" cx="60" cy="60"/>
+        </svg>
+        <div class="progress-text" id="progress-text">0%</div>
+      </div>
+
+      <!-- チェックリスト（JSで描画される） -->
+      <div class="card"></div>
+    </section>
+
+    <!-- 履歴 -->
+    <section id="history" class="tab-content">
+      <h2>履歴</h2>
+      <div id="calendar" class="card"></div>
+    </section>
+
+    <!-- 統計 -->
+    <section id="stats" class="tab-content">
+      <h2>統計</h2>
+      <div class="card">
+        <canvas id="barChart"></canvas>
+      </div>
+      <div class="card">
+        <canvas id="lineChart"></canvas>
+      </div>
+      <div class="card">
+        <canvas id="pieChart"></canvas>
+      </div>
+    </section>
+
+    <!-- 編集 -->
+    <section id="edit" class="tab-content">
+      <h2>編集</h2>
+      <div class="card">
+        <form id="taskForm">
+          <input type="text" id="newTask" placeholder="新しいタスクを入力" />
+          <button type="submit">追加</button>
+        </form>
+        <ul id="taskList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ナビゲーション -->
+  <nav>
+    <button data-tab="home">🏠 ホーム</button>
+    <button data-tab="history">📅 履歴</button>
+    <button data-tab="stats">📊 統計</button>
+    <button data-tab="edit">⚙️ 編集</button>
+  </nav>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
